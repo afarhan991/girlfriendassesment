@@ -10,79 +10,161 @@
 
   <!-- Pixel-art love story intro -->
   <section class="pixel-intro" id="pixelIntro" aria-label="A little love story">
-    <div class="pixel-stars" aria-hidden="true">
-      <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
-    </div>
-    <div class="pixel-intro-heading">A LITTLE LOVE STORY</div>
-    <div class="pixel-scene">
-      <div class="pixel-moon" aria-hidden="true"></div>
-      <div class="pixel-cloud cloud-one" aria-hidden="true"></div>
-      <div class="pixel-cloud cloud-two" aria-hidden="true"></div>
-      <div class="pixel-hill hill-back" aria-hidden="true"></div>
-      <div class="pixel-hill hill-front" aria-hidden="true"></div>
-      <div class="pixel-flower flower-one" aria-hidden="true">✿</div>
-      <div class="pixel-flower flower-two" aria-hidden="true">✿</div>
-      <div class="pixel-flower flower-three" aria-hidden="true">✿</div>
-
-      <svg class="pixel-boy" viewBox="0 0 64 88" role="img" aria-label="Pixel-art boy walking">
-        <g class="boy-body">
-          <rect x="22" y="4" width="20" height="5" fill="#34233f"/>
-          <rect x="17" y="9" width="30" height="20" fill="#f2bd91"/>
-          <rect x="17" y="9" width="30" height="6" fill="#34233f"/>
-          <rect x="12" y="14" width="8" height="12" fill="#34233f"/>
-          <rect x="44" y="14" width="8" height="12" fill="#34233f"/>
-          <rect x="22" y="18" width="4" height="4" fill="#34233f"/>
-          <rect x="38" y="18" width="4" height="4" fill="#34233f"/>
-          <rect x="29" y="24" width="7" height="3" fill="#d87983"/>
-          <rect x="14" y="31" width="36" height="27" fill="#83a8d8"/>
-          <rect x="9" y="34" width="7" height="19" fill="#f2bd91"/>
-          <rect x="48" y="34" width="7" height="19" fill="#f2bd91"/>
-          <rect x="20" y="58" width="10" height="17" fill="#e9d7ff"/>
-          <rect x="34" y="58" width="10" height="17" fill="#e9d7ff"/>
-          <g class="boy-legs">
-            <rect x="19" y="72" width="12" height="8" fill="#3a3156"/>
-            <rect x="34" y="72" width="12" height="8" fill="#3a3156"/>
-            <rect x="16" y="79" width="16" height="6" fill="#f5d6e8"/>
-            <rect x="33" y="79" width="16" height="6" fill="#f5d6e8"/>
-          </g>
-        </g>
-      </svg>
-
-      <svg class="pixel-girl" viewBox="0 0 64 88" role="img" aria-label="Pixel-art girl waiting">
-        <g class="girl-body">
-          <rect x="21" y="4" width="22" height="8" fill="#5a315d"/>
-          <rect x="15" y="10" width="34" height="21" fill="#f4c4a6"/>
-          <rect x="11" y="13" width="8" height="22" fill="#5a315d"/>
-          <rect x="45" y="13" width="8" height="22" fill="#5a315d"/>
-          <rect x="18" y="7" width="29" height="8" fill="#5a315d"/>
-          <rect x="22" y="19" width="4" height="4" fill="#39283f"/>
-          <rect x="38" y="19" width="4" height="4" fill="#39283f"/>
-          <rect x="29" y="25" width="7" height="3" fill="#d87983"/>
-          <rect x="14" y="33" width="36" height="23" fill="#e98fbd"/>
-          <rect x="8" y="35" width="8" height="18" fill="#f4c4a6"/>
-          <rect x="48" y="35" width="8" height="18" fill="#f4c4a6"/>
-          <path d="M14 55 H50 L45 72 H19 Z" fill="#bd75b5"/>
-          <rect x="21" y="72" width="9" height="10" fill="#f4c4a6"/>
-          <rect x="35" y="72" width="9" height="10" fill="#f4c4a6"/>
-          <rect x="17" y="81" width="15" height="5" fill="#f7d8e9"/>
-          <rect x="33" y="81" width="15" height="5" fill="#f7d8e9"/>
-          <rect x="45" y="8" width="8" height="8" fill="#ffcf70"/>
-        </g>
-      </svg>
-
-      <div class="pixel-dialogue" id="pixelDialogue">
-        <span class="dialogue-line dialogue-one">Somewhere along the way...</span>
-        <span class="dialogue-line dialogue-two">he found someone special.</span>
+    <div class="memory-book">
+      <div class="memory-stage" id="memoryStage" data-memory="office" aria-hidden="true">
+        <div class="memory-location" id="memoryLocation">OFFICE</div>
+        <div class="memory-room memory-office-room">
+          <div class="memory-office-windows"></div>
+          <div class="memory-office-desks"></div>
+        </div>
+        <div class="memory-room memory-hotel-room">
+          <div class="memory-lobby-desk"></div>
+          <div class="memory-lobby-sofa"></div>
+        </div>
+        <div class="memory-room memory-dinner-room">
+          <div class="memory-dinner-window"></div>
+          <div class="memory-dinner-booths"></div>
+          <div class="memory-restaurant-lights"></div>
+        </div>
+        <div class="memory-set memory-office"></div>
+        <div class="memory-set memory-hotel"></div>
+        <div class="memory-set memory-dinner">
+          <span class="memory-meal memory-meal-left"></span>
+          <span class="memory-meal memory-meal-right"></span>
+          <span class="memory-dinner-drink memory-dinner-drink-left"></span>
+          <span class="memory-dinner-drink memory-dinner-drink-right"></span>
+          <span class="memory-dinner-candle"></span>
+        </div>
+        <div class="memory-mall">
+          <div class="memory-mall-balcony"></div>
+          <div class="memory-escalator"></div>
+          <div class="memory-food-court"></div>
+          <div class="memory-set memory-watsons">
+            <span class="memory-shop-sign">WATSONS</span>
+            <span class="memory-shop-window"></span>
+            <span class="memory-shop-entry"></span>
+            <span class="memory-skin-display">SKINCARE</span>
+          </div>
+          <div class="memory-set memory-chagee">
+            <span class="memory-shop-sign">CHAGEE</span>
+            <span class="memory-tea-menu"></span>
+            <span class="memory-tea-counter"></span>
+            <span class="memory-tea-pickup">PICK UP</span>
+          </div>
+        </div>
+        <div class="memory-mall-crowd">
+          <div class="memory-crowd-lane">
+            <span class="memory-passerby memory-shopper memory-sipper"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span><span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span>
+            <span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span><span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span>
+          </div>
+          <div class="memory-crowd-queue">
+            <span class="memory-passerby memory-pickup-guest"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span><span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span>
+            <span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span>
+          </div>
+        </div>
+        <div class="memory-softball">
+          <div class="softball-skyline"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="softball-floodlights"></div>
+          <div class="softball-field">
+            <div class="softball-infield"></div>
+            <div class="softball-bases"></div>
+            <span class="softball-player softball-pitcher"></span>
+            <span class="softball-player softball-batter"></span>
+            <span class="softball-player softball-fielder"></span>
+            <span class="softball-ball"></span>
+          </div>
+          <div class="softball-rail"></div>
+          <div class="softball-bleachers">
+            <div class="softball-spectators">
+              <div class="softball-spectator">
+                <span class="chase-caption memory-chat" data-speaker="boy"></span>
+                <svg viewBox="0 0 64 64">
+                  <path fill="#34233f" d="M16 4h30v5h6v24H11V9h5z"/>
+                  <path fill="#f2bd91" d="M25 28h14v10H25zM9 38h10v16H9zM45 38h9v16h-9z"/>
+                  <path fill="#83a8d8" d="M18 34h28v5h4v17H14V39h4z"/>
+                  <path fill="#e9d7ff" d="M14 55h17v7H13v-4h1zM33 55h17v7H33z"/>
+                </svg>
+              </div>
+              <div class="softball-spectator">
+                <span class="chase-caption memory-chat" data-speaker="girl"></span>
+                <svg viewBox="0 0 64 64">
+                  <path fill="#5a315d" d="M16 4h31v5h6v35H11V10h5z"/>
+                  <path fill="#ffcf70" d="M44 8h9v8h-9z"/>
+                  <path fill="#f4c4a6" d="M9 38h10v16H9zM45 38h9v16h-9z"/>
+                  <path fill="#e98fbd" d="M18 34h28v5h4v17H14V39h4z"/>
+                  <path fill="#5a315d" d="M19 31h25v11H19z"/>
+                  <path fill="#bd75b5" d="M15 54h34v8H15z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="memory-walk-home">
+          <div class="memory-city-block"></div>
+          <div class="memory-city-stores"></div>
+          <div class="memory-city-road">
+            <span class="memory-car"></span><span class="memory-car"></span><span class="memory-car"></span>
+          </div>
+          <div class="memory-walk-trees"></div>
+          <div class="memory-walk-path"></div>
+          <div class="memory-walk-lamp"></div>
+          <div class="memory-bus-shelter"><span>TRANSJAKARTA</span></div>
+          <span class="memory-walk-glint">✦</span>
+        </div>
+        <div class="memory-street-crowd">
+          <div class="memory-crowd-lane">
+            <span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span><span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span>
+          </div>
+          <div class="memory-crowd-queue">
+            <span class="memory-passerby memory-commuter"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span><span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span>
+            <span class="memory-passerby"><span class="memory-guest-head"></span><span class="memory-guest-legs"></span><span class="memory-guest-arm"></span></span>
+          </div>
+        </div>
+        <div class="memory-bus-platform">
+          <div class="memory-bus-platform-roof"></div>
+          <div class="memory-transjakarta">
+            <span class="memory-transjakarta-name">TRANSJAKARTA</span>
+            <div class="memory-bus-doors"><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="memory-bus-cabin">
+          <div class="memory-bus-window"><div class="memory-bus-city"></div></div>
+          <div class="memory-bus-rail"></div>
+          <div class="memory-bus-seats"></div>
+          <div class="memory-bus-window-glow"></div>
+        </div>
+        <div class="memory-sprite memory-boy">
+          <svg viewBox="0 0 64 88"><use href="#celebrationBoy"/></svg>
+          <span class="memory-reach"></span>
+          <span class="memory-tumbler memory-held-tumbler"></span>
+          <span class="chase-caption memory-chat" data-speaker="boy">I've got your tumbler.</span>
+          <span class="memory-purchase memory-tea"></span>
+          <span class="memory-fork"></span>
+        </div>
+        <div class="memory-sprite memory-girl">
+          <svg viewBox="0 0 64 88"><use href="#celebrationGirl"/></svg>
+          <span class="memory-reach"></span>
+          <span class="memory-tumbler memory-received-tumbler"></span>
+          <span class="chase-caption memory-chat" data-speaker="girl">Thank you for getting it!</span>
+          <span class="memory-purchase memory-skincare"></span>
+          <span class="memory-purchase memory-tea"></span>
+          <span class="memory-fork"></span>
+        </div>
+        <span class="memory-tumbler memory-office-tumbler"></span>
+        <span class="memory-heart">♥</span>
       </div>
-      <div class="pixel-question" id="pixelQuestion">
-        <div class="pixel-question-kicker">AND THEN, HE HAD ONE QUESTION...</div>
-        <div class="pixel-question-title">Will you be mine?</div>
-        <div class="pixel-question-heart">♥</div>
-        <div class="pixel-question-subtitle">A tiny question, with a very big feeling.</div>
+      <div class="memory-copy" lang="en">
+        <div id="memoryText" aria-live="polite">
+          <h1 id="memoryTitle">It started with a tumbler</h1>
+          <p id="memoryDescription">We were at a workshop together when you asked me to pick up the tumbler you'd left at the office.</p>
+        </div>
+        <div class="memory-actions">
+          <button class="memory-back" type="button" id="memoryBack" disabled aria-label="Previous scene">←</button>
+          <button class="memory-next" type="button" id="memoryNext">Bring it to the hotel →</button>
+          <button class="memory-skip" id="skipPixelIntro" type="button">Skip story</button>
+        </div>
       </div>
     </div>
-    <div class="pixel-intro-footer">made with a little courage & lots of love <span>♥</span></div>
-    <button class="pixel-skip" id="skipPixelIntro" type="button">Skip intro ↗</button>
   </section>
 
   <button class="music-btn" id="musicBtn" type="button" aria-expanded="false">♫ Our little playlist</button>
@@ -206,7 +288,7 @@
     <div class="badge">A VERY IMPORTANT QUESTION</div>
     <div class="teddy">🌙</div>
 
-    <h1>Will you be mine? 💗</h1>
+    <h1 tabindex="-1">Will you be mine? 💗</h1>
     <p class="subtitle">
       I have something important to ask you...
       and I really hope your answer is YES! 🥺
@@ -444,6 +526,17 @@
       </div>
       <div class="finale-hills"></div>
       <div class="finale-path"></div>
+      <div class="finale-garden finale-garden-left">
+        <span class="finale-flower flower-lavender"></span><span class="finale-flower flower-rose"></span>
+        <span class="finale-flower flower-daisy"></span><span class="finale-flower flower-tulip"></span>
+        <span class="finale-flower flower-sunflower"></span><span class="finale-flower flower-lily"></span>
+      </div>
+      <div class="finale-garden finale-garden-right">
+        <span class="finale-flower flower-lily"></span><span class="finale-flower flower-sunflower"></span>
+        <span class="finale-flower flower-tulip"></span><span class="finale-flower flower-daisy"></span>
+        <span class="finale-flower flower-rose"></span><span class="finale-flower flower-lavender"></span>
+      </div>
+      <div class="finale-petals"><span></span><span></span><span></span><span></span></div>
       <div class="finale-porch-light"></div>
       <div class="finale-door"><span></span></div>
       <div class="finale-couple" id="finaleCouple">
@@ -456,6 +549,11 @@
       <div class="finale-fireflies"><span></span><span></span><span></span></div>
     </div>
     <dialog class="finale-message" id="finaleMessage" aria-labelledby="finaleTitle">
+      <div class="finale-bouquet" aria-hidden="true">
+        <span class="finale-flower flower-lavender"></span><span class="finale-flower flower-daisy"></span>
+        <span class="finale-flower flower-tulip"></span><span class="finale-flower flower-rose"></span>
+        <span class="finale-flower flower-sunflower"></span><span class="finale-flower flower-lily"></span>
+      </div>
       <div class="badge">IT'S OFFICIAL</div>
       <h2 id="finaleTitle" tabindex="-1" autofocus>YAAAAAY!! 💗</h2>
       <p><strong>Thank you for making this little plan with me!</strong></p>
