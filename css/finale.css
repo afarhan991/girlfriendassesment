@@ -1,0 +1,379 @@
+.finale:not([hidden]) {
+  position: fixed;
+  z-index: 240;
+  inset: 0;
+}
+.finale-stage {
+  --finale-duration: 7.4s;
+  --walker-width: clamp(47px, min(14vw, 11dvh), 84px);
+  --door-height: calc(var(--walker-width) * 1.84);
+  position: absolute;
+  isolation: isolate;
+  inset: 0;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 7px, #ffe0ef0b 7px 8px),
+    linear-gradient(#2d234a, #63496e 60%, #a76991 80%, #344a52 80%);
+}
+.finale-sky, .finale-hills, .finale-fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.finale-moon {
+  position: absolute;
+  top: 19%;
+  left: 16%;
+  width: clamp(28px, 8vw, 76px);
+  aspect-ratio: 1;
+  background: #ffe5aa;
+  clip-path: polygon(35% 0, 65% 0, 65% 12%, 41% 12%, 41% 28%, 29% 28%, 29% 62%,
+    42% 62%, 42% 77%, 76% 77%, 76% 62%, 100% 62%, 100% 78%, 83% 78%, 83% 90%,
+    68% 90%, 68% 100%, 26% 100%, 26% 87%, 12% 87%, 12% 68%, 0 68%, 0 30%,
+    12% 30%, 12% 16%, 35% 16%);
+}
+.finale-starlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  color: #ffe6c2;
+  box-shadow: 8vw 15dvh, 27vw 27dvh, 38vw 16dvh, 59vw 35dvh, 73vw 13dvh,
+    84vw 27dvh, 92vw 14dvh, 95vw 46dvh, 12vw 41dvh, 21vw 47dvh, 79vw 45dvh;
+  animation: pixelTwinkle 2.7s steps(3, end) infinite alternate;
+}
+.finale-hills::before, .finale-hills::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 19%;
+  height: 28%;
+  background: #645374;
+  clip-path: polygon(0 27%, 8% 27%, 8% 39%, 17% 39%, 17% 60%, 31% 60%, 31% 49%,
+    43% 49%, 43% 34%, 54% 34%, 54% 19%, 65% 19%, 65% 38%, 76% 38%, 76% 56%,
+    88% 56%, 88% 41%, 100% 41%, 100% 100%, 0 100%);
+}
+.finale-hills::after {
+  bottom: 15%;
+  height: 21%;
+  background: #435a5d;
+  transform: scaleX(-1);
+}
+.finale-path {
+  position: absolute;
+  inset: 72% 0 0;
+  clip-path: polygon(72% 0, 80% 0, 83% 34%, 71% 34%, 71% 48%, 56% 48%,
+    56% 66%, 42% 66%, 42% 79%, 33% 79%, 33% 100%, 3% 100%, 3% 80%, 16% 80%,
+    16% 63%, 31% 63%, 31% 48%, 47% 48%, 47% 33%, 62% 33%, 62% 16%, 72% 16%);
+  background: repeating-linear-gradient(90deg, #90677b 0 22px, #9e7380 22px 44px);
+}
+.finale-porch-light {
+  position: absolute;
+  bottom: 4%;
+  left: 75%;
+  width: clamp(126px, 31vw, 420px);
+  height: 19%;
+  translate: -50% 0;
+  clip-path: polygon(34% 0, 66% 0, 66% 16%, 73% 16%, 73% 34%, 80% 34%,
+    80% 55%, 90% 55%, 90% 77%, 100% 77%, 100% 100%, 0 100%, 0 77%, 10% 77%,
+    10% 55%, 20% 55%, 20% 34%, 27% 34%, 27% 16%, 34% 16%);
+  background: linear-gradient(#ffdc91b5, #ffbf821a);
+  animation: finalePorchLight var(--finale-duration) ease-in-out both;
+}
+.finale-message {
+  position: fixed;
+  inset: clamp(12px, 7dvh, 70px) 0 auto;
+  width: min(calc(100% - 32px), 470px);
+  max-height: 52dvh;
+  margin: 0 auto;
+  padding: clamp(14px, 4vw, 26px);
+  border: 4px solid #50345e;
+  background: #fff0f7;
+  box-shadow: 6px 6px 0 #4c345d;
+  color: #704878;
+  text-align: center;
+}
+.finale-message::backdrop { background: rgba(37, 26, 52, .12); }
+.finale-message h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(22px, 5vw, 32px);
+  text-shadow: 2px 2px 0 #e8c4dc;
+}
+.finale-message p { margin: 8px 0; font-size: 13px; line-height: 1.5; }
+.finale-message button {
+  margin-top: 8px;
+  padding: 9px 14px;
+  background: #935b8b;
+  color: #fff0f7;
+}
+.finale-door {
+  position: absolute;
+  bottom: 21%;
+  left: 75%;
+  width: calc(var(--walker-width) * 1.48);
+  height: var(--door-height);
+  translate: -50% 0;
+  border: 5px solid #4c345d;
+  background: #ffe6ad;
+  box-shadow: 5px 0 0 #805887, 0 0 35px #ffcc8e55;
+}
+.finale-door::before {
+  content: "";
+  position: absolute;
+  inset: -19px -5px auto;
+  height: 14px;
+  background: linear-gradient(#dda1c4 0 40%, #a4679c 40% 75%, #4c345d 75%);
+  clip-path: polygon(0 100%, 0 68%, 12% 68%, 12% 35%, 25% 35%, 25% 0,
+    75% 0, 75% 35%, 88% 35%, 88% 68%, 100% 68%, 100% 100%);
+}
+.finale-door::after {
+  content: "";
+  position: absolute;
+  inset: auto -11px -10px;
+  height: 5px;
+  background: #caa1a1;
+  box-shadow: 0 4px 0 #634e67;
+}
+.finale-door span {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#ffe6ad, #ffe6ad) 80% 56% / 7px 7px no-repeat,
+    linear-gradient(#704878, #704878) center 85% / 50% 27% no-repeat,
+    linear-gradient(#bb82b5, #bb82b5) center 17% / 50% 36% no-repeat,
+    #935b8b;
+  transform-origin: left center;
+  animation: finaleDoor var(--finale-duration) ease-in-out both;
+}
+.finale-couple {
+  position: absolute;
+  z-index: 1;
+  left: 19%;
+  bottom: 8%;
+  display: flex;
+  gap: 4px;
+  width: calc(var(--walker-width) * 2 + 4px);
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  animation: finaleWalk var(--finale-duration) linear both;
+}
+.finale-couple svg {
+  display: block;
+  width: calc((100% - 4px) / 2);
+  filter: drop-shadow(2px 3px 0 #4c345d);
+  animation: celebrationRunBob .44s steps(3, end) infinite;
+}
+.finale-couple svg + svg { animation-delay: -.22s; }
+.finale-caption {
+  bottom: calc(100% + 9px);
+  opacity: 0;
+  animation: finaleChat 1.8s ease-in-out both;
+}
+.finale-caption-boy {
+  left: 25%;
+  animation-delay: .65s;
+}
+.finale-caption-girl {
+  left: 75%;
+  background: #ffe5f2;
+  animation-delay: 2.5s;
+}
+.finale-heart {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  color: #ffc1dd;
+  text-shadow: 2px 2px 0 #9d547d, 0 0 14px #ffabd3;
+  font-size: clamp(22px, 4vw, 36px);
+  line-height: 1;
+  animation: finaleHeart var(--finale-duration) ease-in-out both;
+}
+.finale-fireflies span {
+  position: absolute;
+  bottom: 13%;
+  left: 14%;
+  width: 4px;
+  height: 4px;
+  background: #ffe3a7;
+  box-shadow: 0 0 12px 2px #ffc38a;
+  animation: fireflyDrift 3.8s ease-in-out infinite;
+}
+.finale-fireflies span:nth-child(2) { bottom: 26%; left: 44%; animation-delay: -1.3s; }
+.finale-fireflies span:nth-child(3) { bottom: 23%; left: 89%; animation-delay: -2.5s; }
+.finale-actions {
+  position: absolute;
+  inset: auto 0 max(14px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.finale-actions #againBtn {
+  margin-top: 14px;
+  padding: 9px 18px;
+}
+@keyframes finaleWalk {
+  0% { left: 19%; bottom: 8%; transform: translateX(-50%) scale(1); }
+  18% { left: 28%; bottom: 11%; transform: translateX(-50%) scale(.97); }
+  40% { left: 48%; bottom: 15%; transform: translateX(-50%) scale(.92); }
+  59%, 71% { left: 66%; bottom: 19%; transform: translateX(-50%) scale(.93); opacity: 1; }
+  83% { left: 75%; bottom: 22%; transform: translateX(-50%) scale(.88); opacity: .9; }
+  91%, 100% { left: 75%; bottom: 24%; transform: translateX(-50%) scale(.82); opacity: 0; visibility: hidden; }
+}
+@keyframes finaleDoor {
+  0%, 62%, 100% { transform: scaleX(1); }
+  75%, 91% { transform: scaleX(.16); }
+}
+@keyframes finalePorchLight {
+  0%, 61%, 100% { opacity: 0; }
+  75%, 91% { opacity: 1; }
+}
+@keyframes finaleChat {
+  0% { opacity: 0; transform: translateY(4px) scale(.92); }
+  16%, 81% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-4px) scale(.98); }
+}
+@keyframes finaleHeart {
+  0%, 54% { opacity: 0; transform: translate(-50%, 4px) scale(.65); }
+  63%, 70% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
+  81%, 100% { opacity: 0; transform: translate(-50%, -24px) scale(.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale-stage { --finale-duration: 1ms; }
+  .finale-couple svg, .finale-caption, .finale-starlight, .finale-fireflies span { animation: none; }
+}
+
+/* Pixel blooms frame both the message and the garden path. */
+.finale-message {
+  background:
+    linear-gradient(90deg, #e9c1de 0 3px, transparent 3px) 7px center / 6px 100% no-repeat,
+    linear-gradient(270deg, #e9c1de 0 3px, transparent 3px) calc(100% - 7px) center / 6px 100% no-repeat,
+    #fff0f7;
+}
+.finale-bouquet {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 10px);
+  margin: -4px 0 8px;
+}
+.finale-flower {
+  --bloom: #f4accd;
+  --bloom-shade: #bd6caa;
+  --bloom-heart: #ffdf98;
+  --bloom-shape: polygon(30% 0, 70% 0, 70% 14%, 86% 14%, 86% 30%, 100% 30%,
+    100% 70%, 86% 70%, 86% 86%, 70% 86%, 70% 100%, 30% 100%, 30% 86%,
+    14% 86%, 14% 70%, 0 70%, 0 30%, 14% 30%, 14% 14%, 30% 14%);
+  display: block;
+  position: relative;
+  width: var(--flower-width, clamp(23px, 7vw, 36px));
+  height: calc(var(--flower-width, clamp(23px, 7vw, 36px)) * 1.23);
+  background:
+    linear-gradient(#668674, #668674) center bottom / 3px 68% no-repeat,
+    linear-gradient(#79a184, #79a184) 27% 77% / 23% 12% no-repeat,
+    linear-gradient(#98bc91, #98bc91) 72% 88% / 24% 12% no-repeat;
+  transform-origin: center bottom;
+  animation: finaleFlowerRise .52s var(--bloom-delay, .15s) ease-out both;
+}
+.finale-flower::before {
+  content: "";
+  position: absolute;
+  inset: 0 2% auto;
+  height: 71%;
+  clip-path: var(--bloom-shape);
+  background:
+    linear-gradient(var(--bloom-heart), var(--bloom-heart)) center / 32% 32% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 4px, #fff3 4px 6px),
+    linear-gradient(var(--bloom) 0 67%, var(--bloom-shade) 67%);
+  transform-origin: center 84%;
+  animation: finaleBloom .85s calc(var(--bloom-delay, .15s) + .2s) cubic-bezier(.21,.73,.36,1) both;
+}
+.finale-flower:nth-child(2) { --bloom-delay: .42s; }
+.finale-flower:nth-child(3) { --bloom-delay: .11s; }
+.finale-flower:nth-child(4) { --bloom-delay: .65s; }
+.finale-flower:nth-child(5) { --bloom-delay: .3s; }
+.finale-flower:nth-child(6) { --bloom-delay: .82s; }
+.flower-daisy { --bloom: #fff3eb; --bloom-shade: #e0cfe9; --bloom-heart: #f0bf64; }
+.flower-sunflower { --bloom: #ffd06e; --bloom-shade: #d79258; --bloom-heart: #8c5a62; }
+.flower-rose { --bloom: #e888b0; --bloom-shade: #ad5286; --bloom-heart: #a64377; }
+.flower-tulip {
+  --bloom: #f4a3c7;
+  --bloom-shade: #bc64a5;
+  --bloom-heart: #e386b9;
+  --bloom-shape: polygon(0 0, 24% 19%, 50% 0, 76% 19%, 100% 0, 100% 67%,
+    86% 67%, 86% 83%, 68% 83%, 68% 100%, 32% 100%, 32% 83%, 14% 83%, 14% 67%, 0 67%);
+}
+.flower-lavender {
+  --bloom: #c6a9ee;
+  --bloom-shade: #8e78bd;
+  --bloom-heart: #ab90dc;
+  --bloom-shape: polygon(43% 0, 57% 0, 57% 12%, 75% 12%, 75% 30%, 66% 30%,
+    66% 39%, 85% 39%, 85% 56%, 70% 56%, 70% 65%, 90% 65%, 90% 83%, 66% 83%,
+    66% 100%, 34% 100%, 34% 83%, 10% 83%, 10% 65%, 30% 65%, 30% 56%, 15% 56%,
+    15% 39%, 34% 39%, 34% 30%, 25% 30%, 25% 12%, 43% 12%);
+}
+.flower-lily {
+  --bloom: #ffe3b8;
+  --bloom-shade: #eb9e9f;
+  --bloom-heart: #e58b8b;
+  --bloom-shape: polygon(0 0, 30% 14%, 40% 36%, 44% 8%, 56% 8%, 60% 36%,
+    70% 14%, 100% 0, 89% 48%, 72% 58%, 88% 79%, 63% 79%, 50% 100%, 37% 79%,
+    12% 79%, 28% 58%, 11% 48%);
+}
+.finale-garden {
+  position: absolute;
+  bottom: 4%;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0px, 1.5vw, 21px);
+  pointer-events: none;
+}
+.finale-garden-left { left: 2%; }
+.finale-garden-right { right: 2%; bottom: 8%; }
+.finale-garden .finale-flower { --flower-width: clamp(15px, 4vw, 57px); }
+.finale-garden-right .finale-flower { --bloom-delay: .55s; }
+.finale-garden .finale-flower:nth-child(3n) { margin-bottom: 12px; }
+.finale-garden .finale-flower:nth-child(odd) { rotate: -8deg; }
+.finale-garden .finale-flower:nth-child(even) { rotate: 9deg; }
+.finale-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.finale-petals span {
+  position: absolute;
+  top: -12px;
+  left: var(--petal-x, 14%);
+  width: 8px;
+  height: 6px;
+  background: var(--petal-color, #f7bcd3);
+  clip-path: polygon(0 0, 70% 0, 70% 25%, 100% 25%, 100% 75%, 70% 75%, 70% 100%, 0 100%);
+  animation: finalePetal 8s var(--petal-delay, -.7s) linear infinite;
+}
+.finale-petals span:nth-child(2) { --petal-x: 37%; --petal-delay: -2.6s; --petal-color: #f8d197; }
+.finale-petals span:nth-child(3) { --petal-x: 64%; --petal-delay: -4.4s; --petal-color: #d8b3f2; }
+.finale-petals span:nth-child(4) { --petal-x: 87%; --petal-delay: -6.7s; --petal-color: #f5c9e2; }
+@keyframes finaleFlowerRise {
+  from { opacity: 0; scale: 1 .2; }
+  to { opacity: 1; scale: 1 1; }
+}
+@keyframes finaleBloom {
+  0% { opacity: 0; scale: .1 .3; }
+  72% { opacity: 1; scale: 1.12 1.05; }
+  100% { opacity: 1; scale: 1 1; }
+}
+@keyframes finalePetal {
+  0% { opacity: 0; transform: translate(0, -10px) rotate(0); }
+  18%, 77% { opacity: .75; }
+  100% { opacity: 0; transform: translate(38px, 100dvh) rotate(165deg); }
+}
+@media (max-height: 620px) {
+  .finale-message { padding: 10px 14px 12px; }
+  .finale-message h2 { margin: 5px 0 6px; }
+  .finale-message p { margin: 5px 0; line-height: 1.35; }
+  .finale-message button { margin-top: 6px; padding: 7px 10px; }
+  .finale-bouquet { margin-bottom: 5px; }
+  .finale-bouquet .finale-flower { --flower-width: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale-flower, .finale-flower::before, .finale-petals span { animation: none; }
+}

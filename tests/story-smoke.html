@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Love browser smoke test</title>
+</head>
+<body>
+  <h1>Pixel Love browser smoke test</h1>
+  <pre id="result" role="status">Running…</pre>
+  <iframe id="app" title="Pixel Love test page" width="390" height="844"></iframe>
+  <script type="module">
+    const app = document.getElementById("app");
+    const result = document.getElementById("result");
+    const scenes = ["office", "hotel", "dinner", "watsons", "chagee", "softball",
+      "walk-home", "bus-board", "bus-ride", "bus-moment"];
+
+    function assert(condition, message) {
+      if (!condition) throw new Error(message);
+    }
+
+    async function waitFor(condition, message) {
+      const deadline = performance.now() + 10000;
+      while (!condition()) {
+        if (performance.now() >= deadline) throw new Error(message);
+        await new Promise(resolve => setTimeout(resolve, 35));
+      }
+    }
+
+    function onFrameLoad() {
+      return new Promise(resolve => app.addEventListener("load", resolve, { once: true }));
+    }
+
+    try {
+      const loaded = onFrameLoad();
+      app.src = "../index.html";
+      await loaded;
+      result.textContent = "Checking story navigation…";
+      const { contentDocument: doc, contentWindow: win } = app;
+      const byId = id => doc.getElementById(id);
+      const yes = byId("yesBtn");
+      const stage = byId("memoryStage");
+      const next = byId("memoryNext");
+      const chapterTitle = byId("chapterTitle");
+
+      assert(doc.querySelector("main.card").inert, "The question is interactive before the story.");
+      for (const scene of scenes) {
+        assert(stage.dataset.memory === scene, `Expected scene: ${scene}`);
+        next.click();
+      }
+      assert(!doc.querySelector("main.card").inert, "The question did not open.");
+
+      let chaptersStarted = 0;
+      const observer = new MutationObserver(records => { chaptersStarted += records.length; });
+      observer.observe(chapterTitle, { childList: true });
+      result.textContent = "Checking the YES transition…";
+      yes.click();
+      yes.dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
+      await waitFor(() => byId("successScreen").style.display === "flex", "YES did not open the celebration.");
+      observer.disconnect();
+      assert(chaptersStarted === 1, "Repeated YES started the transition twice.");
+
+      byId("startDateChapter").click();
+      result.textContent = "Checking the date planner…";
+      await waitFor(() => doc.querySelector(".date-section").classList.contains("chapter-visible"),
+        "The date planner did not open.");
+
+      const confirm = byId("confirmDateBtn");
+      const form = byId("dateForm");
+      const option = form.querySelector(".date-option");
+      let calls = 0;
+      let finishSend;
+      win.emailjs = {
+        init() {},
+        send(_service, _template, payload) {
+          assert(payload.to_email === "pixel@example.invalid", "Incorrect email recipient.");
+          assert(payload.selected_date_option === option.dataset.value, "Incorrect date option.");
+          calls++;
+          if (calls === 1) return Promise.reject(new Error("Simulated delivery error"));
+          return new Promise(resolve => { finishSend = resolve; });
+        }
+      };
+
+      confirm.click();
+      assert(!byId("dateOptionError").hidden && calls === 0, "Missing date choice was accepted.");
+
+      option.click();
+      byId("dateInput").value = "2099-05-16";
+      byId("timeInput").value = "19:30";
+      byId("emailInput").value = "pixel@example.invalid";
+      confirm.click();
+      await waitFor(() => calls === 1 && !confirm.disabled, "A failed send blocked retry.");
+      assert(byId("finale").hidden, "A failed send opened the finale.");
+
+      confirm.click();
+      form.dispatchEvent(new win.Event("submit", { cancelable: true }));
+      assert(calls === 2 && confirm.disabled, "The send button allowed a duplicate.");
+      finishSend();
+
+      const dialog = byId("finaleMessage");
+      const again = byId("againBtn");
+      result.textContent = "Checking the finale…";
+      await waitFor(() => dialog.open, "The finale did not open after a successful send.");
+      assert(again.hidden, "Again appeared before the ending finished.");
+      byId("finaleCouple").getAnimations().find(animation => animation.animationName === "finaleWalk")?.finish();
+      dialog.close();
+      await waitFor(() => !again.hidden, "Again did not appear after the animation and message.");
+
+      const replayed = onFrameLoad();
+      result.textContent = "Checking replay…";
+      again.click();
+      await replayed;
+      assert(app.contentDocument.getElementById("memoryStage").dataset.memory === "office",
+        "Again did not restart the story.");
+      result.textContent = "PASS — story, screen transitions, validation, retry, duplicate guard, finale, and replay.";
+    } catch (error) {
+      result.textContent = `FAIL — ${error.message}`;
+    }
+  </script>
+</body>
+</html>
