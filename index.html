@@ -391,7 +391,8 @@
       <h1>YAAAAAY!!</h1>
       <p class="success-message">
         I knew you'd say YES! 🥹💕<br>
-        You just made my day a whole lot sweeter.
+        You just made my day a whole lot sweeter.<br>
+        I really want to spend more time with you. ♡
       </p>
 
       <section class="anniversary-section">
@@ -565,9 +566,19 @@
         <button type="submit">Hehe, see you soon! 💌</button>
       </form>
     </dialog>
-    <div class="finale-actions">
+    <section class="finale-actions" id="finaleNotes" aria-labelledby="finaleNotesTitle" hidden>
+      <h2 id="finaleNotesTitle" tabindex="-1">A little note for us 💌</h2>
+      <form id="finaleNotesForm">
+        <label for="relationshipHope">What do you hope our relationship will be like?</label>
+        <textarea id="relationshipHope" rows="2" maxlength="500" required></textarea>
+        <label for="relationshipWish">What would you love for us to do together?</label>
+        <textarea id="relationshipWish" rows="2" maxlength="500" required></textarea>
+        <button type="submit" class="finale-copy-notes">Copy my answers</button>
+        <textarea id="finaleNotesCopy" rows="4" aria-label="Your answers to copy" readonly hidden></textarea>
+        <p id="finaleNotesStatus" role="status">Your answers stay here until you copy and share them.</p>
+      </form>
       <button id="againBtn" type="button" hidden>Again? 💗</button>
-    </div>
+    </section>
   </section>
 
 

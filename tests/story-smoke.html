@@ -99,12 +99,35 @@
 
       const dialog = byId("finaleMessage");
       const again = byId("againBtn");
+      const notes = byId("finaleNotes");
       result.textContent = "Checking the finale…";
       await waitFor(() => dialog.open, "The finale did not open after a successful send.");
-      assert(again.hidden, "Again appeared before the ending finished.");
+      assert(again.hidden && notes.hidden, "Notes or Again appeared before the ending finished.");
       byId("finaleCouple").getAnimations().find(animation => animation.animationName === "finaleWalk")?.finish();
       dialog.close();
       await waitFor(() => !again.hidden, "Again did not appear after the animation and message.");
+      assert(!notes.hidden, "The relationship notes did not open.");
+
+      let copied = "";
+      let clipboardAvailable = true;
+      Object.defineProperty(win.navigator, "clipboard", {
+        value: {
+          async writeText(value) {
+            if (!clipboardAvailable) throw new Error("Simulated clipboard denial");
+            copied = value;
+          }
+        }
+      });
+      byId("relationshipHope").value = "Lots of honesty";
+      byId("relationshipWish").value = "More little dates";
+      const copy = byId("finaleNotesForm").querySelector("button");
+      copy.click();
+      await waitFor(() => copied.includes("Lots of honesty") && copied.includes("More little dates"),
+        "Copy did not include both answers.");
+      clipboardAvailable = false;
+      copy.click();
+      await waitFor(() => !byId("finaleNotesCopy").hidden, "The answer copy fallback did not open.");
+      assert(byId("finaleNotesCopy").value === copied, "Copy fallback omitted one or more answers.");
 
       const replayed = onFrameLoad();
       result.textContent = "Checking replay…";
@@ -112,7 +135,7 @@
       await replayed;
       assert(app.contentDocument.getElementById("memoryStage").dataset.memory === "office",
         "Again did not restart the story.");
-      result.textContent = "PASS — story, screen transitions, validation, retry, duplicate guard, finale, and replay.";
+      result.textContent = "PASS — story, screen transitions, validation, retry, duplicate guard, finale notes, and replay.";
     } catch (error) {
       result.textContent = `FAIL — ${error.message}`;
     }

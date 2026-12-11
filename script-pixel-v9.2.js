@@ -4,6 +4,7 @@ import { playChapter } from "./js/chapter-transition.js";
 import { renderAnniversaryCalendar } from "./js/calendar.js";
 import { startDatePlanner } from "./js/date-planner.js";
 import { launchConfetti } from "./js/particles.js";
+import { showFinaleNotes } from "./js/finale-notes.js";
 
 const question = document.querySelector("main.card");
 const yes = document.getElementById("yesBtn");
@@ -91,7 +92,7 @@ async function showFinale() {
   const walk = finaleCouple.getAnimations().find(animation => animation.animationName === "finaleWalk");
   await Promise.allSettled([messageClosed, walk?.finished]);
   again.hidden = false;
-  again.focus({ preventScroll: true });
+  showFinaleNotes();
 }
 
 again.addEventListener("click", () => window.location.reload());
