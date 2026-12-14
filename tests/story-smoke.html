@@ -12,6 +12,10 @@
   <script type="module">
     const app = document.getElementById("app");
     const result = document.getElementById("result");
+    const phoneWidth = Number(new URLSearchParams(location.search).get("width")) || 390;
+    const phoneHeight = Number(new URLSearchParams(location.search).get("height")) || 844;
+    app.width = phoneWidth;
+    app.height = phoneHeight;
     const scenes = ["office", "hotel", "dinner", "watsons", "chagee", "softball",
       "walk-home", "bus-board", "bus-ride", "bus-moment"];
 
@@ -49,6 +53,18 @@
         next.click();
       }
       assert(!doc.querySelector("main.card").inert, "The question did not open.");
+      const no = byId("noBtn");
+      const counter = byId("counter");
+      const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      assert(!overlaps(yes.getBoundingClientRect(), no.getBoundingClientRect()), "YES and NO overlap on the phone.");
+      const before = counter.textContent;
+      const noRect = no.getBoundingClientRect();
+      doc.dispatchEvent(new win.PointerEvent("pointermove", {
+        pointerType: "touch", clientX: noRect.x + noRect.width / 2, clientY: noRect.y + noRect.height / 2
+      }));
+      assert(counter.textContent === before, "Touch scrolling made NO dodge.");
+      no.click();
+      assert(counter.textContent.includes("attempts: 1"), "One tap did not produce exactly one NO dodge.");
 
       let chaptersStarted = 0;
       const observer = new MutationObserver(records => { chaptersStarted += records.length; });
@@ -68,6 +84,12 @@
       const confirm = byId("confirmDateBtn");
       const form = byId("dateForm");
       const option = form.querySelector(".date-option");
+      const schedule = form.querySelector(".date-schedule").getBoundingClientRect();
+      for (const input of form.querySelectorAll(".schedule-field input")) {
+        const bounds = input.getBoundingClientRect();
+        assert(bounds.left >= schedule.left && bounds.right <= schedule.right &&
+          parseFloat(win.getComputedStyle(input).fontSize) >= 16, "A date field overflows or can trigger mobile zoom.");
+      }
       let calls = 0;
       let finishSend;
       win.emailjs = {

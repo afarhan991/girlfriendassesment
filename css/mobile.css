@@ -1,0 +1,105 @@
+@media (max-width: 600px), (max-width: 820px) and (max-height: 480px) {
+  :root {
+    --phone-top: max(12px, env(safe-area-inset-top));
+    --phone-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  body { padding: calc(64px + var(--phone-top)) 12px calc(34px + var(--phone-bottom)); }
+
+  .music-btn {
+    top: var(--phone-top);
+    right: max(12px, env(safe-area-inset-right));
+    min-height: 44px;
+  }
+
+  .music-panel {
+    top: calc(var(--phone-top) + 52px);
+    max-height: calc(100dvh - var(--phone-top) - var(--phone-bottom) - 58px);
+    overscroll-behavior-y: contain;
+  }
+
+  .pixel-intro:has(.memory-book) { overscroll-behavior-y: contain; }
+
+  .memory-book {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(205px, 1fr) auto;
+  }
+
+  .memory-location { top: calc(53px + var(--phone-top)); }
+
+  .memory-copy {
+    padding: 14px max(14px, env(safe-area-inset-right)) var(--phone-bottom) max(14px, env(safe-area-inset-left));
+  }
+
+  .memory-copy p { min-height: 4.5em; }
+
+  .memory-actions {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(70px, auto);
+    gap: 7px;
+  }
+
+  .memory-actions button {
+    min-height: 44px;
+    padding: 6px;
+    line-height: 1.3;
+  }
+
+  body > .card .button-area { height: 139px; }
+  body > .card #yesBtn {
+    left: 7px;
+    min-width: 106px;
+    min-height: 46px;
+    padding-inline: 11px;
+    touch-action: manipulation;
+  }
+
+  body > .card .no-dodge { left: calc(100% - 102px); }
+  body > .card #noBtn {
+    width: 94px;
+    min-height: 46px;
+    padding-inline: 9px;
+    touch-action: manipulation;
+  }
+
+  .success {
+    padding: calc(var(--phone-top) + 51px) 12px var(--phone-bottom);
+    overscroll-behavior-y: contain;
+  }
+
+  .success-card { width: min(100%, 470px); padding: 20px 13px; }
+  .success:has(.date-section.chapter-visible) { gap: 10px; }
+  .success-card:has(.date-section.chapter-visible) { scroll-padding-block: 16px; }
+
+  .date-schedule { padding: 13px; }
+  .date-option { gap: 9px; padding-inline: 11px; }
+  .option-copy { min-width: 0; overflow-wrap: anywhere; }
+  .anniversary-calendar { padding: 10px; }
+
+  .schedule-field input,
+  .music-select {
+    display: block;
+    width: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .schedule-field :is(input[type="date"], input[type="time"])::-webkit-date-and-time-value {
+    margin: 0;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .finale-message {
+    top: max(12px, env(safe-area-inset-top));
+    overscroll-behavior-y: contain;
+  }
+
+  .finale-message button { min-height: 44px; }
+}
+
+@media (max-width: 820px) and (max-height: 480px) {
+  .success:has(.date-section.chapter-visible) .date-walk { display: none; }
+}
