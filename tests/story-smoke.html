@@ -63,7 +63,10 @@
         pointerType: "touch", clientX: noRect.x + noRect.width / 2, clientY: noRect.y + noRect.height / 2
       }));
       assert(counter.textContent === before, "Touch scrolling made NO dodge.");
-      no.click();
+      const dodge = byId("noDodge");
+      no.dispatchEvent(new win.PointerEvent("pointerdown", { pointerType: "touch", isPrimary: true, cancelable: true }));
+      assert(dodge.style.top && dodge.style.top !== "34px", "NO did not change position on touch.");
+      no.dispatchEvent(new win.MouseEvent("click", { bubbles: true, detail: 1, cancelable: true }));
       assert(counter.textContent.includes("attempts: 1"), "One tap did not produce exactly one NO dodge.");
 
       let chaptersStarted = 0;

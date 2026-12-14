@@ -9,6 +9,7 @@ export function startQuestion(isOpen) {
   const counter = document.getElementById("counter");
   let escapes = 0;
   let lastEscape = 0;
+  let lastTouch = -Infinity;
 
   const compactLayout = window.matchMedia("(max-width: 600px), (max-width: 820px) and (max-height: 480px)");
 
@@ -103,10 +104,19 @@ export function startQuestion(isOpen) {
     if (distance < 105) moveNoButton();
   });
 
+  noBtn.addEventListener("pointerdown", (event) => {
+    if (!isOpen() || event.pointerType !== "touch" || !event.isPrimary) return;
+    event.preventDefault();
+    lastTouch = performance.now();
+    void playButtonSound(noBtn);
+    moveNoButton(true);
+  });
+
   noBtn.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
     if (!isOpen()) return;
+    if (event.detail > 0 && performance.now() - lastTouch < 700) return;
     void playButtonSound(noBtn);
     moveNoButton(true);
   });

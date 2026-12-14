@@ -1,5 +1,5 @@
 import { startStory } from "./js/story.js";
-import { startQuestion } from "./js/question.js";
+import { startQuestion } from "./js/question.js?v=touch-2";
 import { playChapter } from "./js/chapter-transition.js";
 import { renderAnniversaryCalendar } from "./js/calendar.js";
 import { startDatePlanner } from "./js/date-planner.js";
